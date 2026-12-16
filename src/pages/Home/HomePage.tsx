@@ -1,28 +1,25 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Leaf, HeartHandshake, Sparkles, Star } from 'lucide-react';
-import { PRODUCTS, BLOG_POSTS, TESTIMONIALS } from '../../data/products';
+import { ArrowUpRight, Star, Leaf, FlaskConical, Sparkles, ShieldCheck, Plus, Minus, ShoppingBag } from 'lucide-react';
+import { PRODUCTS, TESTIMONIALS } from '../../data/products';
 import { ProductCard } from '../../components/ProductCard/ProductCard';
 import { ThreeProductCanvas } from '../../components/3D/ProductVisual';
 import { QuickViewModal } from '../../components/UI/QuickViewModal';
 import type { Product } from '../../types';
 import { useStore } from '../../context/StoreContext';
 
-const CATEGORIES = [
-  { name: 'Organic Skincare', count: '6 Products', desc: 'Aloe, Rose & Saffron' },
-  { name: 'Handmade Soaps', count: '3 Products', desc: 'Cold-Process Bars' },
-  { name: 'Hair Care', count: '3 Products', desc: 'Bhringraj & Reetha' },
-  { name: 'Natural Beauty', count: '2 Products', desc: 'Kokum & Beetroot' },
-  { name: 'Herbal Products', count: '2 Products', desc: 'Pure Leaf Powders' },
-];
-
 export const HomePage: React.FC = () => {
-  const { showToast } = useStore();
+  const { addToCart, showToast } = useStore();
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
+  const [activeTab, setActiveTab] = useState<'All' | 'Organic Skincare' | 'Handmade Soaps' | 'Hair Care'>('All');
+  const [openAccordion, setOpenAccordion] = useState<'ingredients' | 'shipping' | 'application'>('ingredients');
   const [newsletterEmail, setNewsletterEmail] = useState('');
 
-  const bestsellers = PRODUCTS.filter((p) => p.bestseller).slice(0, 8);
+  const featuredProduct = PRODUCTS[0]; // Organic Aloe Vera Gel
+  const filteredTopSelling = PRODUCTS.filter(
+    (p) => activeTab === 'All' || p.category === activeTab
+  ).slice(0, 4);
 
   const handleNewsletter = (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,250 +32,288 @@ export const HomePage: React.FC = () => {
   };
 
   return (
-    <div>
-      {/* 1. HERO SECTION */}
-      <section className="relative bg-[#F6F7EF] border-b border-editorial overflow-hidden">
+    <div className="w-full">
+      {/* 1. BIONERA-INSPIRED HERO SECTION */}
+      <section className="relative bg-gradient-to-br from-[#C8D3C2] via-[#D9E2D4] to-[#E6ECE2] border-b border-editorial overflow-hidden">
         <div className="max-w-[1320px] mx-auto px-6 sm:px-10 py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <motion.div
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="lg:col-span-7 space-y-6"
-          >
-            <p className="text-[11px] tracking-[0.2em] uppercase text-[#91A68F] font-semibold">
-              Naturally Made, Lovingly Crafted.
-            </p>
-            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#263C2B] leading-[1.08] font-normal">
-              Nature&apos;s Goodness,
-              <br />
-              Made With Love.
-            </h1>
-            <p className="text-sm sm:text-base text-[#626C60] max-w-xl leading-relaxed">
-              Discover small-batch organic skincare, cold-pressed botanical oils, and handmade herbal soaps crafted in India with pure, honest ingredients.
-            </p>
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Link
-                to="/shop"
-                className="px-7 py-3.5 bg-[#263C2B] text-[#F6F7EF] text-xs tracking-[0.16em] uppercase hover:bg-[#30382F] transition-colors inline-flex items-center gap-2"
-              >
-                Shop Now <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-              <Link
-                to="/about"
-                className="px-7 py-3.5 border border-[#263C2B]/30 text-[#263C2B] text-xs tracking-[0.16em] uppercase hover:bg-[#DCE8D4]/50 transition-colors"
-              >
-                Explore Collection
-              </Link>
-            </div>
-          </motion.div>
-
-          {/* 3D Floating Product Showcase */}
+          {/* Left: 3D Product Showcase */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-5 relative flex flex-col items-center justify-center"
+            className="lg:col-span-6 relative flex flex-col items-center justify-center order-2 lg:order-1"
           >
-            <div className="w-full max-w-[380px] aspect-square rounded-full product-circle-bg border border-editorial flex items-center justify-center relative">
-              <ThreeProductCanvas accentColor="#29422C" shape="dropper" heightClass="h-[320px] sm:h-[360px]" />
-              <span className="absolute bottom-5 text-[10px] tracking-[0.16em] uppercase text-[#626C60] bg-[#F6F7EF]/85 px-3 py-1 border border-editorial">
+            <div className="w-full max-w-[420px] aspect-square flex items-center justify-center relative">
+              <ThreeProductCanvas accentColor="#29422C" shape="dropper" heightClass="h-[340px] sm:h-[400px]" />
+              <span className="absolute bottom-3 text-[10px] tracking-[0.16em] uppercase text-[#263C2B] bg-white/85 px-3 py-1 border border-editorial">
                 Drag to Rotate 3D Elixir
               </span>
+            </div>
+          </motion.div>
+
+          {/* Right: Editorial Copy & Trust Pill */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6 }}
+            className="lg:col-span-6 space-y-6 order-1 lg:order-2"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-editorial text-[11px] text-[#30382F]">
+              <div className="flex text-[#EAB308]">
+                {[...Array(5)].map((_, i) => (
+                  <Star key={i} className="w-3 h-3 fill-[#EAB308]" />
+                ))}
+              </div>
+              <span className="italic">Trusted by over 10,000+ happy customers</span>
+            </div>
+
+            <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-[#263C2B] leading-[1.08] font-normal">
+              The effectiveness
+              <br />
+              of natural <span className="italic font-semibold">cosmetics</span>
+            </h1>
+
+            <p className="text-sm sm:text-base text-[#30382F]/85 max-w-lg leading-relaxed">
+              Take advantage of natural beauty at its best by embracing the green side of skincare. Handmade with love &amp; care in India.
+            </p>
+
+            <div className="pt-2">
+              <Link
+                to="/shop"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#0F4C28] text-white text-xs tracking-[0.14em] uppercase hover:bg-[#263C2B] transition-colors"
+              >
+                Find My Treatment <ArrowUpRight className="w-4 h-4" />
+              </Link>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* 2. FEATURED CATEGORIES */}
-      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 py-14">
-        <div className="flex items-end justify-between mb-8">
-          <div>
-            <p className="text-[11px] tracking-[0.16em] uppercase text-[#91A68F]">Collections</p>
-            <h2 className="font-serif text-3xl sm:text-4xl text-[#263C2B] mt-1">Featured Categories</h2>
-          </div>
-          <Link to="/shop" className="text-xs tracking-[0.14em] uppercase text-[#263C2B] hover:underline flex items-center gap-1">
-            View All <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
+      {/* 2. TOP SELLING PRODUCTS (Matching BIONERA Reference) */}
+      <section className="bg-white py-16 md:py-20 border-b border-editorial">
+        <div className="max-w-[1320px] mx-auto px-6 sm:px-10">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+            <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#263C2B] leading-tight">
+              <span className="italic">Top</span> selling <span className="font-semibold">products,</span>
+              <br />
+              the power <span className="italic font-semibold">of nature.</span>
+            </h2>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          {CATEGORIES.map((cat) => (
+            {/* Category Tabs */}
+            <div className="flex items-center gap-6 border-b border-editorial text-sm">
+              {(['All', 'Organic Skincare', 'Handmade Soaps', 'Hair Care'] as const).map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`pb-2.5 cursor-pointer transition-colors ${
+                    activeTab === tab
+                      ? 'border-b-2 border-[#0F4C28] text-[#263C2B] font-semibold'
+                      : 'text-[#626C60] hover:text-[#263C2B]'
+                  }`}
+                >
+                  {tab === 'All' ? 'All' : tab.replace('Organic ', '').replace('Handmade ', '')}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {filteredTopSelling.map((product, idx) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                onQuickView={setQuickViewProduct}
+                variant={idx === 1 ? 'featured' : 'default'}
+              />
+            ))}
+          </div>
+
+          <div className="mt-12 text-center">
             <Link
-              key={cat.name}
-              to={`/shop?category=${encodeURIComponent(cat.name)}`}
-              className="group p-5 bg-[#F2F4EE] border border-editorial hover:bg-[#DCE8D4]/50 transition-colors flex flex-col justify-between min-h-[130px]"
+              to="/shop"
+              className="inline-flex items-center gap-2 px-8 py-3 rounded-full border border-[#263C2B]/25 text-xs tracking-[0.14em] uppercase text-[#263C2B] hover:bg-[#0F4C28] hover:text-white transition-colors"
             >
-              <div>
-                <p className="text-[10px] tracking-[0.14em] uppercase text-[#626C60]">{cat.count}</p>
-                <h3 className="font-serif text-xl text-[#263C2B] mt-1 group-hover:translate-x-0.5 transition-transform">
-                  {cat.name}
-                </h3>
-              </div>
-              <p className="text-xs text-[#626C60] mt-3">{cat.desc}</p>
+              To the products <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* 3. BESTSELLING PRODUCTS GRID */}
-      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 pb-16">
-        <div className="text-center mb-10">
-          <p className="text-[11px] tracking-[0.16em] uppercase text-[#91A68F]">Our Favourites</p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#263C2B] mt-1">Bestselling Products</h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {bestsellers.map((product) => (
-            <ProductCard key={product.id} product={product} onQuickView={setQuickViewProduct} />
-          ))}
-        </div>
-
-        <div className="mt-10 text-center">
-          <Link
-            to="/shop"
-            className="inline-flex items-center gap-2 px-7 py-3 border border-[#263C2B]/30 text-xs tracking-[0.14em] uppercase text-[#263C2B] hover:bg-[#263C2B] hover:text-[#F6F7EF] transition-colors"
-          >
-            Explore All 16 Products <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-      </section>
-
-      {/* 4. BRAND BENEFITS SECTION (Matching Reference Sage Green Band) */}
-      <section className="bg-[#91A68F] text-[#F6F7EF] py-14 px-6 sm:px-10">
-        <div className="max-w-[1320px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-10 md:gap-0 text-center">
-          <div className="md:px-8 flex flex-col items-center gap-3">
-            <Leaf className="w-8 h-8 stroke-[1.25]" />
-            <h3 className="font-serif text-2xl">100% Natural Ingredients</h3>
-            <p className="text-xs text-[#F6F7EF]/90 leading-relaxed max-w-xs">
-              We craft skincare using the purest botanicals, cold-pressed oils, and herbs from trusted Indian farms.
-            </p>
-          </div>
-
-          <div className="md:px-8 md:border-l md:border-[#F6F7EF]/25 flex flex-col items-center gap-3">
-            <HeartHandshake className="w-8 h-8 stroke-[1.25]" />
-            <h3 className="font-serif text-2xl">Handmade With Love</h3>
-            <p className="text-xs text-[#F6F7EF]/90 leading-relaxed max-w-xs">
-              Every soap, serum, and ubtan is poured in small batches with care, zero parabens, and zero synthetic dyes.
-            </p>
-          </div>
-
-          <div className="md:px-8 md:border-l md:border-[#F6F7EF]/25 flex flex-col items-center gap-3">
-            <Sparkles className="w-8 h-8 stroke-[1.25]" />
-            <h3 className="font-serif text-2xl">Gentle On Your Skin</h3>
-            <p className="text-xs text-[#F6F7EF]/90 leading-relaxed max-w-xs">
-              Thoughtfully balanced formulations designed to soothe, nourish, and restore your skin&apos;s natural glow.
-            </p>
           </div>
         </div>
       </section>
 
-      {/* 5. ABOUT MOON ORGANIC */}
-      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 py-16 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center border-b border-editorial">
-        <div className="bg-[#F2F4EE] border border-editorial p-8 flex items-center justify-center">
-          <img
-            src="/images/moon-organic-logo.jpg"
-            alt="Moon Organic Story"
-            className="w-56 h-56 sm:w-64 sm:h-64 rounded-full object-cover shadow-md"
-          />
-        </div>
-        <div className="space-y-4">
-          <p className="text-[11px] tracking-[0.16em] uppercase text-[#91A68F]">Our Story</p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#263C2B]">
-            Rooted in Tradition, Crafted for Today
+      {/* 3. PROVEN NATURAL COSMETICS SPLIT SECTION */}
+      <section className="grid grid-cols-1 lg:grid-cols-12 border-b border-editorial">
+        {/* Left White/Cream Panel */}
+        <div className="lg:col-span-6 bg-[#F6F7EF] px-6 sm:px-12 py-16 flex flex-col justify-center space-y-8">
+          <div className="w-14 h-14 rounded-full bg-[#0F4C28] text-white flex items-center justify-center text-[9px] tracking-widest uppercase text-center leading-tight p-2">
+            100% Pure
+          </div>
+
+          <h2 className="font-serif text-3xl sm:text-4xl text-[#263C2B] leading-tight">
+            <span className="italic font-semibold">Proven</span> natural
+            <br />
+            cosmetics with
+            <br />
+            innovative <span className="italic font-semibold">science</span>
           </h2>
-          <p className="text-sm text-[#626C60] leading-relaxed">
-            Moon Organic began in a quiet home kitchen with a simple belief: what you put on your skin should be as pure as what you eat. By combining time-honored Ayurvedic herbs with gentle modern botanicals, we create honest skincare that nurtures both skin and soul.
-          </p>
-          <Link
-            to="/about"
-            className="inline-flex items-center gap-2 text-xs tracking-[0.14em] uppercase text-[#263C2B] hover:underline pt-2"
-          >
-            Read Our Full Story <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+            <div className="space-y-1.5">
+              <Sparkles className="w-5 h-5 text-[#0F4C28]" />
+              <h3 className="text-xs font-semibold text-[#263C2B]">Natural anti-aging</h3>
+              <p className="text-xs text-[#626C60]">Effective natural ingredients that nourish and restore radiance.</p>
+            </div>
+            <div className="space-y-1.5">
+              <FlaskConical className="w-5 h-5 text-[#0F4C28]" />
+              <h3 className="text-xs font-semibold text-[#263C2B]">Handmade in India</h3>
+              <p className="text-xs text-[#626C60]">Crafted in small batches with traditional Ayurvedic care.</p>
+            </div>
+            <div className="space-y-1.5">
+              <Leaf className="w-5 h-5 text-[#0F4C28]" />
+              <h3 className="text-xs font-semibold text-[#263C2B]">With Pure Botanicals</h3>
+              <p className="text-xs text-[#626C60]">Cold-pressed oils, wild herbs, and steam-distilled hydrosols.</p>
+            </div>
+            <div className="space-y-1.5">
+              <ShieldCheck className="w-5 h-5 text-[#0F4C28]" />
+              <h3 className="text-xs font-semibold text-[#263C2B]">Without parabens &amp; silicones</h3>
+              <p className="text-xs text-[#626C60]">Zero harsh chemicals, microplastics, or synthetic dyes.</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Botanical Panel with 01 / 04 Badge */}
+        <div className="lg:col-span-6 relative bg-gradient-to-br from-[#C8D3C2] to-[#91A68F] min-h-[380px] flex items-center justify-center p-10">
+          <div className="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-1/2 hidden lg:flex flex-col justify-between w-28 h-28 bg-[#0F4C28] text-white p-4">
+            <span className="font-serif text-3xl">01</span>
+            <span className="text-xs self-end opacity-80">/ 04</span>
+          </div>
+          <div className="w-full max-w-[340px]">
+            <ThreeProductCanvas accentColor="#263C2B" shape="jar" heightClass="h-[320px]" />
+          </div>
         </div>
       </section>
 
-      {/* 6. CUSTOMER TESTIMONIALS */}
-      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 py-14 border-b border-editorial">
-        <div className="text-center mb-10">
-          <p className="text-[11px] tracking-[0.16em] uppercase text-[#91A68F]">Kind Words</p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#263C2B] mt-1">Loved by Our Community</h2>
+      {/* 4. FEATURE PRODUCT SECTION (Matching BIONERA Reference) */}
+      <section className="relative bg-gradient-to-br from-[#C8D3C2] via-[#D8E1D3] to-[#C2CEBC] py-16 md:py-24 overflow-hidden border-b border-editorial">
+        <div className="max-w-[1320px] mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          {/* Left: Heading & Accordion */}
+          <div className="lg:col-span-5 space-y-8 z-10">
+            <h2 className="font-serif text-4xl sm:text-5xl text-[#263C2B]">
+              <span className="italic font-semibold">Feature</span> product
+            </h2>
+
+            <div className="divide-y divide-[#263C2B]/20 border-t border-b border-[#263C2B]/20">
+              <div>
+                <button
+                  onClick={() => setOpenAccordion('ingredients')}
+                  className="w-full py-4 flex items-center justify-between text-sm font-medium text-[#263C2B] cursor-pointer"
+                >
+                  <span>List of <span className="italic">ingredients</span></span>
+                  {openAccordion === 'ingredients' ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                </button>
+                {openAccordion === 'ingredients' && (
+                  <p className="pb-4 text-xs text-[#30382F] leading-relaxed">
+                    {featuredProduct.ingredients.join(', ')}.
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <button
+                  onClick={() => setOpenAccordion('shipping')}
+                  className="w-full py-4 flex items-center justify-between text-sm font-medium text-[#263C2B] cursor-pointer"
+                >
+                  <span>Free <span className="italic">shipping</span> (3–5 days)</span>
+                  {openAccordion === 'shipping' ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                </button>
+                {openAccordion === 'shipping' && (
+                  <p className="pb-4 text-xs text-[#30382F] leading-relaxed">
+                    Complimentary pan-India shipping on orders above ₹499. Dispatched fresh within 24–48 hours.
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <button
+                  onClick={() => setOpenAccordion('application')}
+                  className="w-full py-4 flex items-center justify-between text-sm font-medium text-[#263C2B] cursor-pointer"
+                >
+                  <span>Application of <span className="italic">product</span></span>
+                  {openAccordion === 'application' ? <Minus className="w-4 h-4" /> : <Plus className="w-4 h-4" />}
+                </button>
+                {openAccordion === 'application' && (
+                  <p className="pb-4 text-xs text-[#30382F] leading-relaxed">
+                    {featuredProduct.usage}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          {/* Right: 3D Product + Floating White Card */}
+          <div className="lg:col-span-7 relative flex flex-col sm:flex-row items-center justify-center gap-6">
+            <div className="w-full max-w-[320px]">
+              <ThreeProductCanvas accentColor={featuredProduct.accentColor} shape={featuredProduct.shape} heightClass="h-[300px]" />
+            </div>
+
+            <div className="bg-white p-6 shadow-xl border border-editorial w-full max-w-[260px] space-y-3">
+              <div className="flex items-center gap-1 text-[10px] text-[#626C60]">
+                <div className="flex text-[#EAB308]">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="w-3 h-3 fill-[#EAB308]" />
+                  ))}
+                </div>
+                <span>({featuredProduct.reviewCount} REVIEWS)</span>
+              </div>
+              <h3 className="font-serif text-2xl text-[#263C2B]">{featuredProduct.name}</h3>
+              <div className="flex items-center gap-2">
+                <span className="text-lg font-semibold text-[#263C2B]">₹{featuredProduct.price}</span>
+                <span className="text-xs text-[#626C60] line-through">₹{featuredProduct.originalPrice}</span>
+              </div>
+              <p className="text-xs text-[#626C60]">{featuredProduct.shortDescription}</p>
+              <button
+                onClick={() => addToCart(featuredProduct, 1)}
+                className="w-full py-2.5 bg-[#0F4C28] text-white text-xs tracking-[0.12em] uppercase flex items-center justify-center gap-1.5 hover:bg-[#263C2B] cursor-pointer"
+              >
+                Add To Bag <ShoppingBag className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      </section>
+
+      {/* 5. TESTIMONIALS & NEWSLETTER */}
+      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
           {TESTIMONIALS.map((t) => (
-            <div key={t.id} className="p-6 bg-[#F2F4EE] border border-editorial flex flex-col justify-between gap-4">
-              <div className="flex gap-1 text-[#263C2B]">
+            <div key={t.id} className="p-6 bg-[#F2F4EE] border border-editorial space-y-3">
+              <div className="flex gap-1 text-[#EAB308]">
                 {[...Array(t.rating)].map((_, i) => (
-                  <Star key={i} className="w-3.5 h-3.5 fill-[#263C2B]" />
+                  <Star key={i} className="w-3.5 h-3.5 fill-[#EAB308]" />
                 ))}
               </div>
-              <p className="text-sm text-[#30382F] leading-relaxed italic">&ldquo;{t.quote}&rdquo;</p>
-              <div className="text-xs text-[#626C60]">
-                <span className="font-semibold text-[#263C2B]">{t.name}</span> — {t.city}
-              </div>
+              <p className="text-sm text-[#30382F] italic">&ldquo;{t.quote}&rdquo;</p>
+              <p className="text-xs text-[#626C60]">
+                <strong className="text-[#263C2B]">{t.name}</strong> — {t.city}
+              </p>
             </div>
           ))}
         </div>
-      </section>
 
-      {/* 7. ORGANIC LIFESTYLE / BLOG SECTION (Matching Reference) */}
-      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 py-16">
-        <div className="mb-8">
-          <p className="text-[11px] tracking-[0.16em] uppercase text-[#91A68F]">Blogs</p>
-          <h2 className="font-serif text-3xl sm:text-4xl text-[#263C2B] mt-1">
-            Scented stories for every mood
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {BLOG_POSTS.map((post) => (
-            <article key={post.id} className="group flex flex-col">
-              <div className="aspect-[4/3] overflow-hidden bg-[#F2F4EE] border border-editorial">
-                <img
-                  src={post.image}
-                  alt={post.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-              <p className="text-[10px] text-[#626C60] mt-3">
-                {post.date} · {post.author}
-              </p>
-              <h3 className="font-serif text-xl text-[#263C2B] mt-1">{post.title}</h3>
-              <p className="text-xs text-[#626C60] mt-1.5 line-clamp-2 leading-relaxed">{post.excerpt}</p>
-              <Link
-                to="/about"
-                className="mt-3 text-[11px] tracking-[0.12em] uppercase text-[#263C2B] inline-flex items-center gap-1 hover:underline"
-              >
-                Read more <ArrowRight className="w-3 h-3" />
-              </Link>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      {/* 8. NEWSLETTER SUBSCRIPTION (Matching Reference Sage Green Band) */}
-      <section className="bg-[#91A68F] text-[#F6F7EF] py-12 px-6 sm:px-10">
-        <div className="max-w-[1320px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-          <h2 className="font-serif text-3xl sm:text-4xl leading-tight">
-            Subscribe to get 10% off
-            <br />
-            your first order
-          </h2>
-          <form onSubmit={handleNewsletter} className="w-full md:w-auto flex items-center bg-[#F6F7EF] border border-editorial">
+        <div className="bg-[#0F4C28] text-white p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h2 className="font-serif text-3xl sm:text-4xl">Subscribe to get 10% off your first order</h2>
+            <p className="text-xs text-white/80 mt-1">Receive organic skincare rituals and exclusive offers.</p>
+          </div>
+          <form onSubmit={handleNewsletter} className="flex w-full md:w-auto bg-white">
             <input
               type="email"
               value={newsletterEmail}
               onChange={(e) => setNewsletterEmail(e.target.value)}
               placeholder="Drop your email here"
               required
-              className="px-4 py-3 text-xs text-[#30382F] bg-transparent w-full md:w-72 focus:outline-none"
+              className="px-4 py-3 text-xs text-[#30382F] w-full md:w-64 focus:outline-none"
             />
-            <button
-              type="submit"
-              aria-label="Subscribe"
-              className="px-4 py-3 text-[#263C2B] hover:bg-[#DCE8D4] transition-colors cursor-pointer"
-            >
-              <ArrowRight className="w-4 h-4" />
+            <button type="submit" className="px-6 py-3 bg-[#9CD358] text-[#1D2E20] text-xs font-semibold uppercase tracking-wider cursor-pointer">
+              Join
             </button>
           </form>
         </div>

@@ -4,6 +4,7 @@ import { Star, Heart, ShoppingBag, Truck, ShieldCheck, Box, Rotate3d } from 'luc
 import { PRODUCTS } from '../../data/products';
 import { useStore } from '../../context/StoreContext';
 import { ProductVisual, ThreeProductCanvas } from '../../components/3D/ProductVisual';
+import { ProductVideoSlideshow } from '../../components/ProductSlideshow/ProductVideoSlideshow';
 import { ProductCard } from '../../components/ProductCard/ProductCard';
 
 export const ProductDetailsPage: React.FC = () => {
@@ -211,6 +212,17 @@ export const ProductDetailsPage: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Product Video Slideshow: Specialty & Usage */}
+      <section className="py-12 border-b border-editorial">
+        <div className="mb-6">
+          <p className="text-[11px] tracking-[0.16em] uppercase text-[#91A68F]">Product Ritual</p>
+          <h2 className="font-serif text-3xl text-[#263C2B] mt-1">
+            {product.name} — Specialty &amp; How To Use
+          </h2>
+        </div>
+        <ProductVideoSlideshow product={product} />
+      </section>
 
       {/* Related Products */}
       {related.length > 0 && (
