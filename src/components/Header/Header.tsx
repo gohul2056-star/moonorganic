@@ -31,50 +31,51 @@ export const Header: React.FC = () => {
     { label: 'Contact Us', to: '/contact' },
     { label: 'Privacy Policy', to: '/privacy' },
     { label: 'Terms & Conditions', to: '/terms' },
+    { label: 'Admin Dashboard', to: '/admin' },
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F6F7EF]/95 backdrop-blur-md border-b border-editorial">
+    <header className="sticky top-0 z-40 bg-[#063D18]/95 backdrop-blur-md border-b border-white/10 text-white">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
         {/* Left: Brand Logo + Tagline */}
         <Link to="/" className="flex items-center gap-3 shrink-0">
           <img
             src="/images/moon-organic-logo.jpg"
             alt="Moon Organic Logo"
-            className="h-11 w-11 md:h-12 md:w-12 rounded-full object-cover border border-editorial"
+            className="h-11 w-11 md:h-12 md:w-12 rounded-full object-cover border border-white/25"
           />
           <div className="flex flex-col">
-            <span className="font-serif text-xl md:text-2xl tracking-wide text-[#263C2B] leading-none">
+            <span className="font-serif text-xl md:text-2xl tracking-wide text-white leading-none">
               MOON ORGANIC
             </span>
-            <span className="text-[10px] tracking-[0.12em] uppercase text-[#626C60] mt-1">
+            <span className="text-[10px] tracking-[0.12em] uppercase text-[#DCEFD2] mt-1">
               Homemade with Love & Care
             </span>
           </div>
         </Link>
 
         {/* Center: Desktop Navigation */}
-        <nav className="hidden lg:flex items-center gap-8 text-[11px] tracking-[0.16em] uppercase font-medium text-[#30382F]">
+        <nav className="hidden lg:flex items-center gap-8 text-[11px] tracking-[0.16em] uppercase font-medium text-white/90">
           <Link
             to="/"
-            className={`hover:text-[#263C2B] transition-colors ${
-              isActive('/') ? 'text-[#263C2B] underline underline-offset-4' : ''
+            className={`hover:text-[#6FBF45] transition-colors ${
+              isActive('/') ? 'text-[#6FBF45] underline underline-offset-4' : ''
             }`}
           >
             Home
           </Link>
           <Link
             to="/shop"
-            className={`hover:text-[#263C2B] transition-colors ${
-              isActive('/shop') ? 'text-[#263C2B] underline underline-offset-4' : ''
+            className={`hover:text-[#6FBF45] transition-colors ${
+              isActive('/shop') ? 'text-[#6FBF45] underline underline-offset-4' : ''
             }`}
           >
             Shop
           </Link>
           <Link
             to="/about"
-            className={`hover:text-[#263C2B] transition-colors ${
-              isActive('/about') ? 'text-[#263C2B] underline underline-offset-4' : ''
+            className={`hover:text-[#6FBF45] transition-colors ${
+              isActive('/about') ? 'text-[#6FBF45] underline underline-offset-4' : ''
             }`}
           >
             About
@@ -88,18 +89,18 @@ export const Header: React.FC = () => {
           >
             <button
               onClick={() => setPagesOpen((o) => !o)}
-              className="flex items-center gap-1 hover:text-[#263C2B] transition-colors uppercase cursor-pointer py-2"
+              className="flex items-center gap-1 hover:text-[#6FBF45] transition-colors uppercase cursor-pointer py-2"
             >
               Pages <ChevronDown className="w-3 h-3" />
             </button>
             {pagesOpen && (
-              <div className="absolute left-0 top-full w-52 bg-[#F6F7EF] border border-editorial shadow-lg py-2 z-50">
+              <div className="absolute left-0 top-full w-52 bg-[#063D18] border border-white/15 shadow-xl py-2 z-50">
                 {pageLinks.map((item) => (
                   <Link
                     key={item.to}
                     to={item.to}
                     onClick={() => setPagesOpen(false)}
-                    className="block px-4 py-2 text-[11px] tracking-[0.12em] text-[#30382F] hover:bg-[#DCE8D4]/60 hover:text-[#263C2B]"
+                    className="block px-4 py-2 text-[11px] tracking-[0.12em] text-white/90 hover:bg-[#0B4D1B] hover:text-[#6FBF45]"
                   >
                     {item.label}
                   </Link>
@@ -112,16 +113,16 @@ export const Header: React.FC = () => {
         {/* Right: Search, Account, Cart */}
         <div className="flex items-center gap-4 md:gap-5">
           {searchOpen ? (
-            <form onSubmit={handleSearchSubmit} className="hidden sm:flex items-center border-b border-[#263C2B]">
+            <form onSubmit={handleSearchSubmit} className="hidden sm:flex items-center border-b border-white/50">
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search organic..."
                 autoFocus
-                className="bg-transparent text-xs py-1 px-2 focus:outline-none w-36 md:w-44 text-[#30382F]"
+                className="bg-transparent text-xs py-1 px-2 focus:outline-none w-36 md:w-44 text-white placeholder:text-white/60"
               />
-              <button type="button" onClick={() => setSearchOpen(false)} className="p-1 text-[#626C60] cursor-pointer">
+              <button type="button" onClick={() => setSearchOpen(false)} className="p-1 text-white/70 cursor-pointer">
                 <X className="w-3.5 h-3.5" />
               </button>
             </form>
@@ -129,7 +130,7 @@ export const Header: React.FC = () => {
             <button
               onClick={() => setSearchOpen(true)}
               aria-label="Search products"
-              className="text-[#30382F] hover:text-[#263C2B] transition-colors cursor-pointer"
+              className="text-white hover:text-[#6FBF45] transition-colors cursor-pointer"
             >
               <Search className="w-4 h-4" />
             </button>
@@ -137,7 +138,7 @@ export const Header: React.FC = () => {
 
           <Link
             to="/account"
-            className="hidden sm:flex items-center gap-1.5 text-[11px] tracking-[0.14em] uppercase text-[#30382F] hover:text-[#263C2B]"
+            className="hidden sm:flex items-center gap-1.5 text-[11px] tracking-[0.14em] uppercase text-white hover:text-[#6FBF45]"
           >
             <User className="w-4 h-4" />
             <span className="hidden md:inline">{user.isLoggedIn ? 'Account' : 'Login'}</span>
@@ -145,16 +146,16 @@ export const Header: React.FC = () => {
 
           <Link
             to="/cart"
-            className="flex items-center gap-1.5 text-[11px] tracking-[0.14em] uppercase text-[#30382F] hover:text-[#263C2B]"
+            className="flex items-center gap-1.5 text-[11px] tracking-[0.14em] uppercase bg-white text-[#063D18] px-3 py-1.5 rounded-full font-semibold hover:bg-[#6FBF45] hover:text-white transition-colors"
           >
-            <ShoppingBag className="w-4 h-4" />
-            <span>Cart ({cartCount})</span>
+            <ShoppingBag className="w-3.5 h-3.5" />
+            <span>{cartCount}</span>
           </Link>
 
           <button
             onClick={() => setMobileOpen((o) => !o)}
             aria-label="Toggle menu"
-            className="lg:hidden text-[#30382F] p-1 cursor-pointer"
+            className="lg:hidden text-white p-1 cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>

@@ -4,7 +4,7 @@ import { Globe, Share2, MessageCircle } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#F6F7EF] border-t border-editorial text-[#30382F]">
+    <footer className="bg-[#062312] text-white/85 border-t border-white/10">
       <div className="max-w-[1320px] mx-auto px-6 sm:px-10 py-14">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-0">
           {/* Column 1 - Brand */}
@@ -93,8 +93,8 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Bottom Copyright */}
-      <div className="border-t border-editorial bg-[#F2F4EE]">
-        <div className="max-w-[1320px] mx-auto px-6 sm:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[#626C60]">
+      <div className="border-t border-white/10 bg-[#04180C]">
+        <div className="max-w-[1320px] mx-auto px-6 sm:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/60">
           <p>© {new Date().getFullYear()} Moon Organic — Homemade with Love & Care. All rights reserved.</p>
           <div className="flex items-center gap-5">
             <Link to="/privacy" className="hover:text-[#263C2B]">Privacy</Link>

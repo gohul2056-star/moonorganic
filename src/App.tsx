@@ -18,6 +18,8 @@ import { FAQPage } from './pages/FAQ/FAQPage';
 import { ShippingPage } from './pages/Shipping/ShippingPage';
 import { PrivacyPage } from './pages/Privacy/PrivacyPage';
 import { TermsPage } from './pages/Terms/TermsPage';
+import { AdminPage } from './pages/Admin/AdminPage';
+import { UpsellSlideshowModal } from './components/UI/UpsellSlideshowModal';
 
 const ScrollToTop: React.FC = () => {
   const { pathname } = useLocation();
@@ -61,12 +63,14 @@ export function App() {
               <Route path="/shipping" element={<ShippingPage />} />
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/terms" element={<TermsPage />} />
+              <Route path="/admin" element={<AdminPage />} />
               <Route path="*" element={<HomePage />} />
             </Routes>
           </main>
           <Footer />
         </div>
         <Toast />
+        <UpsellSlideshowModal />
       </BrowserRouter>
     </StoreProvider>
   );

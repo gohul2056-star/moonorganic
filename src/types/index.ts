@@ -40,6 +40,13 @@ export interface Product {
   reviews: ProductReview[];
   inStock: boolean;
   bestseller?: boolean;
+  videoUrl?: string;
+}
+
+export interface SocialLinks {
+  instagram: string;
+  youtube: string;
+  facebook: string;
 }
 
 export interface CartItem {

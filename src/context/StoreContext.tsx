@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import type { Address, CartItem, Order, Product } from '../types';
+import type { Address, CartItem, Order, Product, SocialLinks } from '../types';
 import { PRODUCTS } from '../data/products';
 
 interface UserProfile {
@@ -10,6 +10,11 @@ interface UserProfile {
 }
 
 interface StoreContextType {
+  products: Product[];
+  socialLinks: SocialLinks;
+  addProduct: (product: Omit<Product, 'id' | 'slug' | 'reviews'>) => void;
+  updateProduct: (id: string, updates: Partial<Product>) => void;
+  updateSocialLinks: (links: SocialLinks) => void;
   cart: CartItem[];
   wishlist: string[];
   orders: Order[];
@@ -17,6 +22,8 @@ interface StoreContextType {
   user: UserProfile;
   couponCode: string;
   toastMessage: string | null;
+  upsellProduct: Product | null;
+  closeUpsell: () => void;
   addToCart: (product: Product, quantity?: number) => void;
   removeFromCart: (productId: string) => void;
   updateQuantity: (productId: string, quantity: number) => void;
@@ -80,7 +87,31 @@ const DEMO_ORDERS: Order[] = [
   },
 ];
 
+const DEFAULT_SOCIAL: SocialLinks = {
+  instagram: 'https://instagram.com/moonorganic.in',
+  youtube: 'https://youtube.com/@moonorganic',
+  facebook: 'https://facebook.com/moonorganic.in',
+};
+
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const [products, setProducts] = useState<Product[]>(() => {
+    try {
+      const saved = localStorage.getItem('mo_products');
+      return saved ? JSON.parse(saved) : PRODUCTS;
+    } catch {
+      return PRODUCTS;
+    }
+  });
+
+  const [socialLinks, setSocialLinks] = useState<SocialLinks>(() => {
+    try {
+      const saved = localStorage.getItem('mo_social');
+      return saved ? JSON.parse(saved) : DEFAULT_SOCIAL;
+    } catch {
+      return DEFAULT_SOCIAL;
+    }
+  });
+
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem('mo_cart');
@@ -128,6 +159,16 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const [couponCode, setCouponCode] = useState<string>('');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [upsellProduct, setUpsellProduct] = useState<Product | null>(null);
+  const closeUpsell = () => setUpsellProduct(null);
+
+  useEffect(() => {
+    localStorage.setItem('mo_products', JSON.stringify(products));
+  }, [products]);
+
+  useEffect(() => {
+    localStorage.setItem('mo_social', JSON.stringify(socialLinks));
+  }, [socialLinks]);
 
   useEffect(() => {
     localStorage.setItem('mo_cart', JSON.stringify(cart));
@@ -169,6 +210,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       return [...prev, { product, quantity }];
     });
     showToast(`Added ${product.name} to your cart`);
+    setUpsellProduct(product);
   };
 
   const removeFromCart = (productId: string) => {
@@ -204,11 +246,28 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
   const subtotal = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
 
+  const addProduct = (newProd: Omit<Product, 'id' | 'slug' | 'reviews'>) => {
+    const id = `mo-${Date.now().toString().slice(-4)}`;
+    const slug = newProd.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+    setProducts((prev) => [{ ...newProd, id, slug, reviews: [] }, ...prev]);
+    showToast(`Added ${newProd.name} to catalog`);
+  };
+
+  const updateProduct = (id: string, updates: Partial<Product>) => {
+    setProducts((prev) => prev.map((p) => (p.id === id ? { ...p, ...updates } : p)));
+    showToast('Product updated');
+  };
+
+  const updateSocialLinks = (links: SocialLinks) => {
+    setSocialLinks(links);
+    showToast('Social media links updated');
+  };
+
   const discountRate =
-    couponCode.toUpperCase() === 'MOON10'
-      ? 0.1
-      : couponCode.toUpperCase() === 'ORGANIC15'
+    couponCode.toUpperCase() === 'ORGANIC15' || cartCount >= 3
       ? 0.15
+      : couponCode.toUpperCase() === 'MOON10' || cartCount === 2
+      ? 0.1
       : 0;
   const discount = Math.round(subtotal * discountRate);
   const deliveryCharge = subtotal === 0 || subtotal - discount >= 499 ? 0 : 49;
@@ -276,6 +335,11 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   return (
     <StoreContext.Provider
       value={{
+        products,
+        socialLinks,
+        addProduct,
+        updateProduct,
+        updateSocialLinks,
         cart,
         wishlist,
         orders,
@@ -283,6 +347,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         user,
         couponCode,
         toastMessage,
+        upsellProduct,
+        closeUpsell,
         addToCart,
         removeFromCart,
         updateQuantity,

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, Eye, ShoppingBag, Star } from 'lucide-react';
+import { Heart, Plus, Star } from 'lucide-react';
 import type { Product } from '../../types';
 import { useStore } from '../../context/StoreContext';
 import { ProductVisual } from '../3D/ProductVisual';
@@ -11,102 +11,77 @@ interface ProductCardProps {
   variant?: 'default' | 'featured';
 }
 
-export const ProductCard: React.FC<ProductCardProps> = ({
-  product,
-  onQuickView,
-  variant = 'default',
-}) => {
+export const ProductCard: React.FC<ProductCardProps> = ({ product, onQuickView }) => {
   const { addToCart, toggleWishlist, wishlist } = useStore();
-  const [hovered, setHovered] = useState(false);
   const isWishlisted = wishlist.includes(product.id);
 
   return (
-    <div
-      className="group relative flex flex-col bg-white border border-editorial transition-all duration-300 hover:shadow-[0_16px_36px_rgba(38,60,43,0.12)]"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {/* Top Botanical Image Area */}
-      <div className="relative aspect-[4/3] p-5 flex items-center justify-center overflow-hidden bg-gradient-to-b from-[#DCE5D5] to-[#C8D3C2]">
+    <div className="group flex flex-col bg-white rounded-2xl border border-[#004920]/10 overflow-hidden transition-all duration-300 hover:shadow-[0_20px_40px_rgba(0,73,32,0.08)] hover:-translate-y-1">
+      {/* Minimalist Image Stage */}
+      <div className="relative aspect-square p-6 flex items-center justify-center bg-[#F7FAF3] overflow-hidden">
         <Link to={`/product/${product.slug}`} className="w-full h-full flex items-center justify-center">
           <ProductVisual shape={product.shape} accentColor={product.accentColor} name={product.name} />
         </Link>
 
         {product.badge && (
-          <span className="absolute top-3 left-3 text-[10px] tracking-[0.14em] uppercase px-2.5 py-1 bg-white/90 text-[#263C2B] font-medium">
+          <span className="absolute top-3.5 left-3.5 text-[10px] tracking-wider uppercase px-3 py-1 rounded-full bg-white text-[#004920] font-medium shadow-xs">
             {product.badge}
           </span>
         )}
 
-        {/* Action Icons */}
-        <div
-          className={`absolute top-3 right-3 flex flex-col gap-1.5 transition-all duration-300 ${
-            hovered ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-2 md:group-hover:opacity-100'
+        <button
+          onClick={() => toggleWishlist(product.id)}
+          aria-label="Toggle wishlist"
+          className={`absolute top-3.5 right-3.5 w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+            isWishlisted ? 'bg-[#004920] text-white' : 'bg-white/90 text-[#004920] hover:bg-[#AAD268]/40'
           }`}
         >
-          <button
-            onClick={() => toggleWishlist(product.id)}
-            aria-label="Toggle wishlist"
-            className={`w-8 h-8 rounded-full flex items-center justify-center border border-editorial transition-colors cursor-pointer ${
-              isWishlisted ? 'bg-[#0F4C28] text-white' : 'bg-white text-[#30382F] hover:bg-[#DCE8D4]'
-            }`}
-          >
-            <Heart className="w-3.5 h-3.5" fill={isWishlisted ? 'currentColor' : 'none'} />
-          </button>
-          {onQuickView && (
-            <button
-              onClick={() => onQuickView(product)}
-              aria-label="Quick view"
-              className="w-8 h-8 rounded-full bg-white text-[#30382F] border border-editorial flex items-center justify-center hover:bg-[#DCE8D4] transition-colors cursor-pointer"
-            >
-              <Eye className="w-3.5 h-3.5" />
-            </button>
-          )}
-        </div>
+          <Heart className="w-3.5 h-3.5" fill={isWishlisted ? 'currentColor' : 'none'} />
+        </button>
+
+        {/* Floating Quick Add */}
+        <button
+          onClick={() => addToCart(product, 1)}
+          aria-label={`Add ${product.name} to cart`}
+          className="absolute bottom-3.5 right-3.5 w-10 h-10 rounded-full bg-[#004920] text-white flex items-center justify-center shadow-md hover:bg-[#AAD268] hover:text-[#004920] transition-colors cursor-pointer"
+        >
+          <Plus className="w-4 h-4" />
+        </button>
       </div>
 
-      {/* Info Area matching BIONERA reference */}
-      <div className="p-4 flex flex-col gap-2 bg-white">
-        <div className="flex items-center gap-1 text-[10px] text-[#626C60]">
-          <div className="flex items-center text-[#EAB308]">
-            {[...Array(5)].map((_, idx) => (
-              <Star
-                key={idx}
-                className="w-2.5 h-2.5"
-                fill={idx < Math.round(product.rating) ? '#EAB308' : 'none'}
-                strokeWidth={1.5}
-              />
-            ))}
-          </div>
-          <span>({product.reviewCount} REVIEWS)</span>
+      {/* Clean Minimal Info */}
+      <div className="p-4 flex flex-col gap-1.5">
+        <div className="flex items-center justify-between text-[11px] text-[#626C60]">
+          <span>{product.volume}</span>
+          <span className="flex items-center gap-1 text-[#004920] font-medium">
+            <Star className="w-3 h-3 fill-[#AAD268] text-[#AAD268]" /> {product.rating.toFixed(1)}
+          </span>
         </div>
 
         <Link
           to={`/product/${product.slug}`}
-          className="font-serif text-xl text-[#263C2B] hover:underline truncate"
+          className="font-serif text-xl text-[#004920] hover:underline truncate"
         >
           {product.name}
         </Link>
 
-        <div className="flex items-center gap-2 text-sm">
-          <span className="font-semibold text-[#263C2B]">₹{product.price}</span>
-          {product.originalPrice > product.price && (
-            <span className="text-xs text-[#626C60] line-through">₹{product.originalPrice}</span>
+        <div className="flex items-center justify-between pt-1">
+          <div className="flex items-center gap-2">
+            <span className="text-sm font-semibold text-[#004920]">₹{product.price}</span>
+            {product.originalPrice > product.price && (
+              <span className="text-xs text-[#626C60] line-through">₹{product.originalPrice}</span>
+            )}
+          </div>
+          {onQuickView && (
+            <button
+              onClick={() => onQuickView(product)}
+              className="text-[11px] text-[#626C60] hover:text-[#004920] underline cursor-pointer"
+            >
+              Quick View
+            </button>
           )}
         </div>
       </div>
-
-      {/* Bottom Full-Width CTA matching reference */}
-      <button
-        onClick={() => addToCart(product, 1)}
-        className={`w-full py-2.5 text-xs tracking-[0.12em] uppercase font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
-          variant === 'featured'
-            ? 'bg-[#004920] text-white hover:bg-[#003618]'
-            : 'bg-[#AAD268] text-[#004920] hover:bg-[#99C455]'
-        }`}
-      >
-        Shop Now <ShoppingBag className="w-3.5 h-3.5" />
-      </button>
     </div>
   );
 };

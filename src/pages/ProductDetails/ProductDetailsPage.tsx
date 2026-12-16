@@ -34,13 +34,18 @@ export const ProductDetailsPage: React.FC = () => {
   return (
     <div className="max-w-[1320px] mx-auto px-6 sm:px-10 py-10 md:py-14">
       {/* Breadcrumb */}
-      <div className="text-xs text-[#626C60] mb-8 flex items-center gap-2">
-        <Link to="/" className="hover:text-[#263C2B]">Home</Link>
+      <div className="text-xs text-[#626C60] mb-6 flex items-center gap-2">
+        <Link to="/" className="hover:text-[#004920]">Home</Link>
         <span>/</span>
-        <Link to="/shop" className="hover:text-[#263C2B]">Shop</Link>
+        <Link to="/shop" className="hover:text-[#004920]">Shop</Link>
         <span>/</span>
-        <span className="text-[#263C2B]">{product.name}</span>
+        <span className="text-[#004920]">{product.name}</span>
       </div>
+
+      {/* Product Video Slideshow: Specialty & Usage at Top */}
+      <section className="mb-10">
+        <ProductVideoSlideshow product={product} />
+      </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-16 border-b border-editorial">
         {/* Left: Product Gallery & 3D Preview */}
@@ -212,17 +217,6 @@ export const ProductDetailsPage: React.FC = () => {
           </div>
         </div>
       </div>
-
-      {/* Product Video Slideshow: Specialty & Usage */}
-      <section className="py-12 border-b border-editorial">
-        <div className="mb-6">
-          <p className="text-[11px] tracking-[0.16em] uppercase text-[#91A68F]">Product Ritual</p>
-          <h2 className="font-serif text-3xl text-[#263C2B] mt-1">
-            {product.name} — Specialty &amp; How To Use
-          </h2>
-        </div>
-        <ProductVideoSlideshow product={product} />
-      </section>
 
       {/* Related Products */}
       {related.length > 0 && (
