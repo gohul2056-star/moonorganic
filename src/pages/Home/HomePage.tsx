@@ -80,7 +80,7 @@ export const HomePage: React.FC = () => {
             <div className="pt-2">
               <Link
                 to="/shop"
-                className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#0F4C28] text-white text-xs tracking-[0.14em] uppercase hover:bg-[#263C2B] transition-colors"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-[#004920] text-white text-xs tracking-[0.14em] uppercase hover:bg-[#003618] transition-colors"
               >
                 Find My Treatment <ArrowUpRight className="w-4 h-4" />
               </Link>
@@ -143,7 +143,7 @@ export const HomePage: React.FC = () => {
       <section className="grid grid-cols-1 lg:grid-cols-12 border-b border-editorial">
         {/* Left White/Cream Panel */}
         <div className="lg:col-span-6 bg-[#F6F7EF] px-6 sm:px-12 py-16 flex flex-col justify-center space-y-8">
-          <div className="w-14 h-14 rounded-full bg-[#0F4C28] text-white flex items-center justify-center text-[9px] tracking-widest uppercase text-center leading-tight p-2">
+          <div className="w-14 h-14 rounded-full bg-[#004920] text-white flex items-center justify-center text-[9px] tracking-widest uppercase text-center leading-tight p-2">
             100% Pure
           </div>
 
@@ -180,8 +180,8 @@ export const HomePage: React.FC = () => {
         </div>
 
         {/* Right Botanical Panel with 01 / 04 Badge */}
-        <div className="lg:col-span-6 relative bg-gradient-to-br from-[#C8D3C2] to-[#91A68F] min-h-[380px] flex items-center justify-center p-10">
-          <div className="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-1/2 hidden lg:flex flex-col justify-between w-28 h-28 bg-[#0F4C28] text-white p-4">
+        <div className="lg:col-span-6 relative bg-gradient-to-br from-[#AAD268]/40 to-[#004920]/85 min-h-[380px] flex items-center justify-center p-10">
+          <div className="absolute top-1/2 left-0 -translate-y-1/2 -translate-x-1/2 hidden lg:flex flex-col justify-between w-28 h-28 bg-[#004920] text-white p-4">
             <span className="font-serif text-3xl">01</span>
             <span className="text-xs self-end opacity-80">/ 04</span>
           </div>
@@ -271,7 +271,7 @@ export const HomePage: React.FC = () => {
               <p className="text-xs text-[#626C60]">{featuredProduct.shortDescription}</p>
               <button
                 onClick={() => addToCart(featuredProduct, 1)}
-                className="w-full py-2.5 bg-[#0F4C28] text-white text-xs tracking-[0.12em] uppercase flex items-center justify-center gap-1.5 hover:bg-[#263C2B] cursor-pointer"
+                className="w-full py-2.5 bg-[#004920] text-white text-xs tracking-[0.12em] uppercase flex items-center justify-center gap-1.5 hover:bg-[#003618] cursor-pointer"
               >
                 Add To Bag <ShoppingBag className="w-3.5 h-3.5" />
               </button>
@@ -298,7 +298,7 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
 
-        <div className="bg-[#0F4C28] text-white p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="bg-[#004920] text-white p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
           <div>
             <h2 className="font-serif text-3xl sm:text-4xl">Subscribe to get 10% off your first order</h2>
             <p className="text-xs text-white/80 mt-1">Receive organic skincare rituals and exclusive offers.</p>
@@ -312,7 +312,7 @@ export const HomePage: React.FC = () => {
               required
               className="px-4 py-3 text-xs text-[#30382F] w-full md:w-64 focus:outline-none"
             />
-            <button type="submit" className="px-6 py-3 bg-[#9CD358] text-[#1D2E20] text-xs font-semibold uppercase tracking-wider cursor-pointer">
+            <button type="submit" className="px-6 py-3 bg-[#AAD268] text-[#004920] text-xs font-semibold uppercase tracking-wider cursor-pointer">
               Join
             </button>
           </form>

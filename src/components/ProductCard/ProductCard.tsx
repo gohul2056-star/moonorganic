@@ -101,8 +101,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         onClick={() => addToCart(product, 1)}
         className={`w-full py-2.5 text-xs tracking-[0.12em] uppercase font-medium transition-colors flex items-center justify-center gap-1.5 cursor-pointer ${
           variant === 'featured'
-            ? 'bg-[#0F4C28] text-white hover:bg-[#263C2B]'
-            : 'bg-[#9CD358] text-[#1D2E20] hover:bg-[#8BC34A]'
+            ? 'bg-[#004920] text-white hover:bg-[#003618]'
+            : 'bg-[#AAD268] text-[#004920] hover:bg-[#99C455]'
         }`}
       >
         Shop Now <ShoppingBag className="w-3.5 h-3.5" />
