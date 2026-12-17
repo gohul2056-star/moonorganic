@@ -4,7 +4,7 @@ import { Globe, Share2, MessageCircle } from 'lucide-react';
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#062312] text-white/85 border-t border-white/10">
+    <footer className="bg-[#173D32] text-[#FAF6ED]/85 border-t border-white/10">
       <div className="max-w-[1320px] mx-auto px-6 sm:px-10 py-14">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10 md:gap-0">
           {/* Column 1 - Brand */}
@@ -17,9 +17,9 @@ export const Footer: React.FC = () => {
                   className="h-12 w-12 rounded-full object-cover border border-editorial"
                 />
                 <div>
-                  <h3 className="font-serif text-xl tracking-wide text-[#263C2B]">MOON ORGANIC</h3>
-                  <p className="text-[10px] tracking-[0.12em] uppercase text-[#626C60]">
-                    Homemade with Love & Care
+                  <h3 className="font-serif text-xl tracking-wide text-white">AL MOON</h3>
+                  <p className="text-[10px] tracking-[0.12em] uppercase text-[#C5A46D]">
+                    Natural Skincare &amp; Cosmetics
                   </p>
                 </div>
               </Link>
@@ -93,7 +93,7 @@ export const Footer: React.FC = () => {
       </div>
 
       {/* Bottom Copyright */}
-      <div className="border-t border-white/10 bg-[#04180C]">
+      <div className="border-t border-white/10 bg-[#112E25]">
         <div className="max-w-[1320px] mx-auto px-6 sm:px-10 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-white/60">
           <p>© {new Date().getFullYear()} Moon Organic — Homemade with Love & Care. All rights reserved.</p>
           <div className="flex items-center gap-5">

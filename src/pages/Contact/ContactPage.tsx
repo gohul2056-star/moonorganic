@@ -13,22 +13,22 @@ export const ContactPage: React.FC = () => {
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
         <div className="lg:col-span-5 space-y-6 bg-[#F2F4EE] border border-editorial p-8 text-xs">
-          <h2 className="font-serif text-2xl text-[#263C2B]">Moon Organic Studio</h2>
+          <h2 className="font-serif text-2xl text-[#173D32]">AL Moon Studio</h2>
           <p className="text-[#626C60] leading-relaxed">
-            Have a question about our ingredients, your order, or custom gifting? We&apos;d love to hear from you.
+            Have a question about our natural skincare, beauty services, or women&apos;s beauty training? We&apos;d love to hear from you.
           </p>
           <div className="space-y-4 pt-2">
             <div className="flex items-start gap-3">
-              <MapPin className="w-4 h-4 text-[#263C2B] shrink-0 mt-0.5" />
-              <span>42, Botanical Lane, Indiranagar, Bengaluru, Karnataka 560038 (Demo Address)</span>
+              <MapPin className="w-4 h-4 text-[#173D32] shrink-0 mt-0.5" />
+              <span>Tamil Nadu, India</span>
             </div>
             <div className="flex items-center gap-3">
-              <Phone className="w-4 h-4 text-[#263C2B] shrink-0" />
-              <span>+91 98765 43210 (Mon–Sat, 10 AM – 6 PM)</span>
+              <Phone className="w-4 h-4 text-[#173D32] shrink-0" />
+              <span>Mon–Sat, 10 AM – 6 PM</span>
             </div>
             <div className="flex items-center gap-3">
-              <Mail className="w-4 h-4 text-[#263C2B] shrink-0" />
-              <span>care@moonorganic.example.in</span>
+              <Mail className="w-4 h-4 text-[#173D32] shrink-0" />
+              <span>moonorganic24@gmail.com</span>
             </div>
           </div>
         </div>

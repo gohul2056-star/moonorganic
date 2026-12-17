@@ -88,9 +88,9 @@ const DEMO_ORDERS: Order[] = [
 ];
 
 const DEFAULT_SOCIAL: SocialLinks = {
-  instagram: 'https://instagram.com/moonorganic.in',
-  youtube: 'https://youtube.com/@moonorganic',
-  facebook: 'https://facebook.com/moonorganic.in',
+  instagram: 'https://www.instagram.com/al_moon_cuppingaestheticclinic/',
+  youtube: '',
+  facebook: 'https://www.facebook.com/moonorganic21',
 };
 
 export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {

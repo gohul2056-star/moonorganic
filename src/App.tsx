@@ -19,6 +19,9 @@ import { ShippingPage } from './pages/Shipping/ShippingPage';
 import { PrivacyPage } from './pages/Privacy/PrivacyPage';
 import { TermsPage } from './pages/Terms/TermsPage';
 import { AdminPage } from './pages/Admin/AdminPage';
+import { ServicesPage } from './pages/Services/ServicesPage';
+import { AcademyPage } from './pages/Academy/AcademyPage';
+import { CancellationPage } from './pages/Cancellation/CancellationPage';
 import { UpsellSlideshowModal } from './components/UI/UpsellSlideshowModal';
 
 const ScrollToTop: React.FC = () => {
@@ -44,7 +47,7 @@ export function App() {
     <StoreProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <div className="min-h-screen w-full bg-[#F6F7EF] flex flex-col">
+        <div className="min-h-screen w-full bg-[#FAF6F0] text-[#1F2421] flex flex-col">
           <Header />
           <main className="flex-1 w-full">
             <Routes>
@@ -64,6 +67,9 @@ export function App() {
               <Route path="/privacy" element={<PrivacyPage />} />
               <Route path="/terms" element={<TermsPage />} />
               <Route path="/admin" element={<AdminPage />} />
+              <Route path="/services" element={<ServicesPage />} />
+              <Route path="/academy" element={<AcademyPage />} />
+              <Route path="/cancellation" element={<CancellationPage />} />
               <Route path="*" element={<HomePage />} />
             </Routes>
           </main>

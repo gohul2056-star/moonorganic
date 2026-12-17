@@ -24,8 +24,11 @@ export const Header: React.FC = () => {
   const isActive = (path: string) => location.pathname === path;
 
   const pageLinks = [
+    { label: 'Beauty Services', to: '/services' },
+    { label: 'Beauty Academy', to: '/academy' },
     { label: 'Track Order', to: '/track-order' },
     { label: 'Returns & Refunds', to: '/returns' },
+    { label: 'Cancellation Policy', to: '/cancellation' },
     { label: 'Shipping & Delivery', to: '/shipping' },
     { label: 'FAQ', to: '/faq' },
     { label: 'Contact Us', to: '/contact' },
@@ -35,7 +38,11 @@ export const Header: React.FC = () => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 bg-[#063D18]/95 backdrop-blur-md border-b border-white/10 text-white">
+    <header className="sticky top-0 z-40 bg-[#173D32]/95 backdrop-blur-md border-b border-white/10 text-[#FAF6ED]">
+      {/* Announcement Bar */}
+      <div className="bg-[#D9A9A0] text-[#292D29] text-[10px] sm:text-[11px] tracking-[0.14em] uppercase text-center py-1.5 px-4 font-medium">
+        Free Shipping Above ₹499 · Bundle 2+ Items for 10% Off · Use Code MOON10
+      </div>
       <div className="max-w-[1320px] mx-auto px-4 sm:px-8 h-16 md:h-20 flex items-center justify-between gap-4">
         {/* Left: Brand Logo + Tagline */}
         <Link to="/" className="flex items-center gap-3 shrink-0">
@@ -46,10 +53,10 @@ export const Header: React.FC = () => {
           />
           <div className="flex flex-col">
             <span className="font-serif text-xl md:text-2xl tracking-wide text-white leading-none">
-              MOON ORGANIC
+              AL MOON
             </span>
-            <span className="text-[10px] tracking-[0.12em] uppercase text-[#DCEFD2] mt-1">
-              Homemade with Love & Care
+            <span className="text-[10px] tracking-[0.12em] uppercase text-[#C5A46D] mt-1">
+              Natural Skincare &amp; Cosmetics
             </span>
           </div>
         </Link>
@@ -146,7 +153,7 @@ export const Header: React.FC = () => {
 
           <Link
             to="/cart"
-            className="flex items-center gap-1.5 text-[11px] tracking-[0.14em] uppercase bg-white text-[#063D18] px-3 py-1.5 rounded-full font-semibold hover:bg-[#6FBF45] hover:text-white transition-colors"
+            className="flex items-center gap-1.5 text-[11px] tracking-[0.14em] uppercase bg-[#FAF6F0] text-[#1F2421] px-3 py-1.5 rounded-full font-semibold hover:bg-[#C86D51] hover:text-white transition-colors"
           >
             <ShoppingBag className="w-3.5 h-3.5" />
             <span>{cartCount}</span>
