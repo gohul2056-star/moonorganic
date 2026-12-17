@@ -1,16 +1,22 @@
 import React, { useState, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Play, Sparkles, Star } from 'lucide-react';
+import { ArrowRight, Sparkles, Star } from 'lucide-react';
 import { PRODUCTS, TESTIMONIALS } from '../../data/products';
-import { ProductCard } from '../../components/ProductCard/ProductCard';
 import { ThreeProductCanvas } from '../../components/3D/ProductVisual';
 import { QuickViewModal } from '../../components/UI/QuickViewModal';
 import type { Product } from '../../types';
 import { useStore } from '../../context/StoreContext';
 
+const COLLECTIONS = [
+  { num: '01', title: 'Natural Skincare', subtitle: 'Pure Botanical Formulations', category: 'Organic Skincare', product: PRODUCTS[0] },
+  { num: '02', title: 'Hair & Body Care', subtitle: 'Slow-Infused Herbal Elixirs', category: 'Hair Care', product: PRODUCTS[5] },
+  { num: '03', title: 'Beauty Essentials', subtitle: 'Everyday Clean Radiance', category: 'Natural Beauty', product: PRODUCTS[7] },
+  { num: '04', title: 'Special Collections', subtitle: 'Cold-Process Handmade Bars', category: 'Handmade Soaps', product: PRODUCTS[1] },
+];
+
 export const HomePage: React.FC = () => {
-  const { showToast, socialLinks } = useStore();
+  const { addToCart, showToast, socialLinks } = useStore();
   const [quickViewProduct, setQuickViewProduct] = useState<Product | null>(null);
   const [newsletterEmail, setNewsletterEmail] = useState('');
 
@@ -19,9 +25,7 @@ export const HomePage: React.FC = () => {
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const hero3DY = useTransform(scrollYProgress, [0, 1], [0, 50]);
-
-  const bestsellers = PRODUCTS.slice(0, 4);
+  const hero3DY = useTransform(scrollYProgress, [0, 1], [0, 55]);
 
   const handleNewsletter = (e: React.FormEvent) => {
     e.preventDefault();
@@ -35,27 +39,27 @@ export const HomePage: React.FC = () => {
 
   return (
     <div className="w-full bg-[#FAF6ED] text-[#173D32]">
-      {/* 1. CINEMATIC LUXURY HERO */}
-      <section ref={heroRef} className="relative bg-gradient-to-br from-[#173D32] via-[#244B3A] to-[#173D32] text-[#FAF6ED] overflow-hidden">
+      {/* 1. OVERSIZED EDITORIAL HERO */}
+      <section ref={heroRef} className="relative bg-[#173D32] text-[#FAF6ED] overflow-hidden border-b border-white/10">
         <div className="max-w-[1320px] mx-auto px-6 sm:px-10 py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="lg:col-span-6 space-y-6"
+            transition={{ duration: 0.65 }}
+            className="lg:col-span-7 space-y-6"
           >
-            <p className="text-[11px] tracking-[0.25em] uppercase text-[#C5A46D]">
-              AL MOON · Natural Skincare &amp; Cosmetics
+            <p className="text-[11px] tracking-[0.26em] uppercase text-[#C5A46D]">
+              AL MOON · Tamil Nadu, India
             </p>
-            <h1 className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.05] font-normal">
-              Nature&apos;s Touch.
+            <h1 className="font-serif text-5xl sm:text-7xl lg:text-8xl leading-[0.98] font-normal tracking-tight">
+              Natural Beauty.
               <br />
-              Your Beauty.
+              <span className="italic text-[#A8B99C]">Unapologetically</span>
               <br />
-              <span className="italic text-[#DCE8D7]">Your Confidence.</span>
+              You.
             </h1>
-            <p className="text-sm sm:text-base text-[#DCE8D7]/85 max-w-lg leading-relaxed">
-              Crafted with pure botanicals and timeless care to nourish your skin, elevate your daily ritual, and celebrate natural radiance.
+            <p className="text-sm sm:text-base text-[#FAF6ED]/80 max-w-lg leading-relaxed">
+              Thoughtfully crafted beauty, skincare and experiences inspired by nature.
             </p>
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Link
@@ -68,132 +72,115 @@ export const HomePage: React.FC = () => {
                 to="/about"
                 className="px-8 py-4 border border-[#FAF6ED]/30 text-[#FAF6ED] text-xs tracking-[0.18em] uppercase hover:bg-white/10 transition-colors"
               >
-                Discover Our Story
+                Discover AL MOON
               </Link>
             </div>
           </motion.div>
 
           <motion.div
             style={{ y: hero3DY }}
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8 }}
-            className="lg:col-span-6 flex flex-col items-center justify-center relative"
+            className="lg:col-span-5 flex flex-col items-center justify-center relative"
           >
-            <div className="w-full max-w-[420px] aspect-square rounded-full bg-radial from-[#A8B99C]/25 via-[#244B3A]/40 to-transparent border border-[#C5A46D]/30 flex items-center justify-center relative">
-              <ThreeProductCanvas accentColor="#C5A46D" shape="dropper" heightClass="h-[340px] sm:h-[390px]" />
+            <div className="w-full max-w-[380px] aspect-square rounded-full bg-radial from-[#A8B99C]/25 via-[#244B3A]/40 to-transparent border border-[#C5A46D]/30 flex items-center justify-center relative">
+              <ThreeProductCanvas accentColor="#C5A46D" shape="dropper" heightClass="h-[330px] sm:h-[370px]" />
               <span className="absolute bottom-5 text-[10px] tracking-[0.2em] uppercase text-[#FAF6ED] bg-[#173D32]/85 px-4 py-1.5 border border-[#C5A46D]/40">
-                Interactive 3D Essence
+                Interactive 3D
               </span>
             </div>
           </motion.div>
         </div>
       </section>
 
-      {/* 2. BEST-SELLING PRODUCTS */}
-      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 py-16 md:py-20">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-          <div>
-            <p className="text-[11px] tracking-[0.2em] uppercase text-[#C5A46D]">Signature Formulations</p>
-            <h2 className="font-serif text-4xl sm:text-5xl text-[#173D32] mt-1">Best-Selling Rituals</h2>
-          </div>
-          <Link to="/shop" className="text-xs tracking-[0.16em] uppercase text-[#173D32] hover:text-[#C5A46D] inline-flex items-center gap-1.5">
-            Explore All <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {bestsellers.map((product, idx) => (
-            <motion.div
-              key={product.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: idx * 0.08 }}
-            >
-              <ProductCard product={product} onQuickView={setQuickViewProduct} />
-            </motion.div>
+      {/* 2. HORIZONTAL SCROLLING MARQUEE */}
+      <div className="bg-[#244B3A] text-[#FAF6ED] py-3.5 overflow-hidden border-b border-white/10">
+        <motion.div
+          animate={{ x: ['0%', '-50%'] }}
+          transition={{ repeat: Infinity, duration: 22, ease: 'linear' }}
+          className="flex whitespace-nowrap gap-10 text-xs tracking-[0.24em] uppercase"
+        >
+          {[...Array(2)].map((_, i) => (
+            <div key={i} className="flex items-center gap-10">
+              <span>01 · Natural Skincare</span>
+              <span className="text-[#C5A46D]">✦</span>
+              <span>02 · Hair &amp; Body Care</span>
+              <span className="text-[#C5A46D]">✦</span>
+              <span>03 · Beauty Essentials</span>
+              <span className="text-[#C5A46D]">✦</span>
+              <span>04 · Women&apos;s Beauty Academy</span>
+              <span className="text-[#C5A46D]">✦</span>
+            </div>
           ))}
-        </div>
+        </motion.div>
+      </div>
+
+      {/* 3. FOUR NUMBERED COLLECTIONS (Asymmetrical Editorial Showcase) */}
+      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 py-16 md:py-24 space-y-16">
+        {COLLECTIONS.map((col, idx) => (
+          <motion.div
+            key={col.num}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55 }}
+            className={`grid grid-cols-1 lg:grid-cols-12 gap-8 items-center pb-16 border-b border-[#173D32]/15 ${
+              idx % 2 === 1 ? 'lg:flex-row-reverse' : ''
+            }`}
+          >
+            <div className={`lg:col-span-6 space-y-4 ${idx % 2 === 1 ? 'lg:order-2' : ''}`}>
+              <span className="font-serif text-6xl sm:text-7xl text-[#C5A46D]/70 leading-none block">
+                {col.num}
+              </span>
+              <h2 className="font-serif text-4xl sm:text-5xl text-[#173D32]">{col.title}</h2>
+              <p className="text-xs uppercase tracking-[0.18em] text-[#244B3A]">{col.subtitle}</p>
+              <p className="text-sm text-[#244B3A]/85 max-w-md leading-relaxed">
+                {col.product.shortDescription}
+              </p>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <button
+                  onClick={() => addToCart(col.product, 1)}
+                  className="px-6 py-3 bg-[#173D32] text-[#FAF6ED] text-xs uppercase tracking-widest hover:bg-[#244B3A] cursor-pointer"
+                >
+                  Add {col.product.name} · ₹{col.product.price}
+                </button>
+                <Link
+                  to={`/shop?category=${encodeURIComponent(col.category)}`}
+                  className="text-xs uppercase tracking-widest text-[#173D32] underline underline-offset-4 hover:text-[#C5A46D]"
+                >
+                  Explore {col.num} →
+                </Link>
+              </div>
+            </div>
+
+            <div className={`lg:col-span-6 bg-[#E9DDC9]/45 border border-[#173D32]/10 p-8 flex items-center justify-center ${idx % 2 === 1 ? 'lg:order-1' : ''}`}>
+              <ThreeProductCanvas accentColor={col.product.accentColor} shape={col.product.shape} heightClass="h-[260px]" />
+            </div>
+          </motion.div>
+        ))}
       </section>
 
-      {/* 3. BEAUTY SERVICES & WOMEN'S BEAUTY ACADEMY */}
-      <section className="bg-white border-y border-[#173D32]/10 py-16 md:py-20">
-        <div className="max-w-[1320px] mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Beauty Services */}
-          <div className="p-8 sm:p-10 bg-[#DCE8D7]/45 border border-[#173D32]/10 flex flex-col justify-between gap-6">
-            <div className="space-y-3">
-              <p className="text-[11px] tracking-[0.2em] uppercase text-[#244B3A]">AL MOON Studio</p>
-              <h3 className="font-serif text-3xl sm:text-4xl text-[#173D32]">Botanical Beauty Services</h3>
-              <p className="text-xs sm:text-sm text-[#244B3A]/85 leading-relaxed">
-                Restorative facials, holistic hair therapies, and natural bridal styling in a serene studio setting.
-              </p>
-            </div>
-            <Link
-              to="/services"
-              className="self-start px-7 py-3 bg-[#173D32] text-[#FAF6ED] text-xs tracking-[0.16em] uppercase hover:bg-[#244B3A]"
-            >
-              Explore Services
+      {/* 4. BRAND STORY */}
+      <section className="bg-[#173D32] text-[#FAF6ED] py-20 px-6 sm:px-10">
+        <div className="max-w-4xl mx-auto text-center space-y-6">
+          <p className="text-[11px] tracking-[0.24em] uppercase text-[#C5A46D]">Brand Story</p>
+          <h2 className="font-serif text-4xl sm:text-6xl leading-tight">
+            Beauty, With Nature at Its Heart.
+          </h2>
+          <p className="text-sm sm:text-base text-[#FAF6ED]/80 leading-relaxed max-w-2xl mx-auto">
+            Rooted in Tamil Nadu, AL MOON blends homemade botanical formulations with women&apos;s beauty education—helping women nurture their skin and build independent beauty businesses.
+          </p>
+          <div className="flex flex-wrap justify-center gap-4 pt-2">
+            <Link to="/services" className="px-7 py-3 bg-[#C5A46D] text-[#173D32] text-xs font-semibold uppercase tracking-widest">
+              Beauty Services
+            </Link>
+            <Link to="/academy" className="px-7 py-3 border border-[#FAF6ED]/30 text-[#FAF6ED] text-xs uppercase tracking-widest">
+              Women&apos;s Beauty Academy
             </Link>
           </div>
-
-          {/* Women's Beauty Academy */}
-          <div className="p-8 sm:p-10 bg-[#173D32] text-[#FAF6ED] flex flex-col justify-between gap-6">
-            <div className="space-y-3">
-              <p className="text-[11px] tracking-[0.2em] uppercase text-[#C5A46D]">Women&apos;s Beauty Academy</p>
-              <h3 className="font-serif text-3xl sm:text-4xl leading-tight">
-                Learn Beauty. Build Your Skills. Create Your Future.
-              </h3>
-              <p className="text-xs sm:text-sm text-[#DCE8D7]/85 leading-relaxed">
-                Empowering women with hands-on botanical skincare, natural formulation, and studio artistry.
-              </p>
-            </div>
-            <Link
-              to="/academy"
-              className="self-start px-7 py-3 bg-[#C5A46D] text-[#173D32] text-xs font-semibold tracking-[0.16em] uppercase hover:bg-[#FAF6ED]"
-            >
-              Discover Academy
-            </Link>
-          </div>
         </div>
       </section>
 
-      {/* 4. VIDEO SHOWCASE & SOCIAL GALLERY */}
-      <section className="bg-[#E9DDC9]/45 py-16 border-b border-[#173D32]/10">
-        <div className="max-w-[1320px] mx-auto px-6 sm:px-10">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
-            <div>
-              <p className="text-[11px] tracking-[0.2em] uppercase text-[#244B3A]">AL MOON Journal</p>
-              <h2 className="font-serif text-4xl text-[#173D32] mt-1">Video Rituals &amp; Social</h2>
-            </div>
-            <div className="flex flex-wrap gap-3 text-xs">
-              <a href={socialLinks.instagram} target="_blank" rel="noreferrer" className="px-4 py-2 bg-white border border-[#173D32]/15 text-[#173D32]">Instagram ↗</a>
-              <a href={socialLinks.youtube} target="_blank" rel="noreferrer" className="px-4 py-2 bg-[#173D32] text-[#FAF6ED]">YouTube ↗</a>
-              <a href={socialLinks.facebook} target="_blank" rel="noreferrer" className="px-4 py-2 bg-white border border-[#173D32]/15 text-[#173D32]">Facebook ↗</a>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PRODUCTS.slice(0, 3).map((p) => (
-              <Link
-                key={p.id}
-                to={`/product/${p.slug}`}
-                className="group bg-white border border-[#173D32]/10 p-6 flex flex-col justify-between gap-4 hover:shadow-md transition-shadow"
-              >
-                <div className="flex items-center justify-between text-[10px] uppercase tracking-widest text-[#244B3A]">
-                  <span>{p.category}</span>
-                  <Play className="w-4 h-4 text-[#C5A46D] fill-[#C5A46D]" />
-                </div>
-                <h3 className="font-serif text-2xl text-[#173D32] group-hover:underline">{p.name}</h3>
-                <p className="text-xs text-[#244B3A]/80 line-clamp-2">{p.usage}</p>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 5. TESTIMONIALS & NEWSLETTER */}
-      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 py-16 space-y-14">
+      {/* 5. TESTIMONIALS & SOCIAL */}
+      <section className="max-w-[1320px] mx-auto px-6 sm:px-10 py-16 space-y-12">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {TESTIMONIALS.map((t) => (
             <div key={t.id} className="p-6 bg-white border border-[#173D32]/10 space-y-3">
@@ -210,23 +197,32 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
 
-        <div className="bg-[#173D32] text-[#FAF6ED] p-8 sm:p-12 flex flex-col md:flex-row items-center justify-between gap-6">
-          <div>
-            <p className="text-[11px] tracking-[0.2em] uppercase text-[#C5A46D] flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5" /> Private Invitation
+        {/* Closing Contact & Newsletter */}
+        <div className="bg-[#E9DDC9]/60 border border-[#173D32]/15 p-8 sm:p-12 flex flex-col lg:flex-row items-center justify-between gap-8">
+          <div className="space-y-2">
+            <p className="text-[11px] tracking-[0.2em] uppercase text-[#244B3A] flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-[#C5A46D]" /> Let&apos;s Talk Beauty.
             </p>
-            <h2 className="font-serif text-3xl sm:text-4xl mt-1">Join the AL MOON Circle</h2>
+            <h2 className="font-serif text-3xl sm:text-4xl text-[#173D32]">moonorganic24@gmail.com</h2>
+            <div className="flex gap-3 pt-2 text-xs">
+              <a href={socialLinks.instagram} target="_blank" rel="noreferrer" className="underline text-[#173D32]">Instagram ↗</a>
+              <a href={socialLinks.facebook} target="_blank" rel="noreferrer" className="underline text-[#173D32]">Facebook ↗</a>
+              {socialLinks.youtube && (
+                <a href={socialLinks.youtube} target="_blank" rel="noreferrer" className="underline text-[#173D32]">YouTube ↗</a>
+              )}
+            </div>
           </div>
-          <form onSubmit={handleNewsletter} className="flex w-full md:w-auto bg-white p-1">
+
+          <form onSubmit={handleNewsletter} className="flex w-full lg:w-auto bg-white border border-[#173D32]/20 p-1">
             <input
               type="email"
               value={newsletterEmail}
               onChange={(e) => setNewsletterEmail(e.target.value)}
-              placeholder="Enter your email"
+              placeholder="Join our newsletter"
               required
-              className="px-4 py-2.5 text-xs text-[#173D32] w-full md:w-64 focus:outline-none"
+              className="px-4 py-2.5 text-xs text-[#173D32] w-full lg:w-64 focus:outline-none"
             />
-            <button type="submit" className="px-6 py-2.5 bg-[#C5A46D] text-[#173D32] text-xs font-semibold uppercase tracking-widest cursor-pointer">
+            <button type="submit" className="px-6 py-2.5 bg-[#173D32] text-[#FAF6ED] text-xs font-semibold uppercase tracking-widest cursor-pointer">
               Subscribe
             </button>
           </form>

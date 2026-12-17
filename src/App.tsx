@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import { StoreProvider, useStore } from './context/StoreContext';
 import { Header } from './components/Header/Header';
 import { Footer } from './components/Footer/Footer';
@@ -50,7 +51,12 @@ export function App() {
         <div className="min-h-screen w-full bg-[#FAF6F0] text-[#1F2421] flex flex-col">
           <Header />
           <main className="flex-1 w-full">
-            <Routes>
+            <motion.div
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35 }}
+            >
+              <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/shop" element={<ShopPage />} />
               <Route path="/product/:slug" element={<ProductDetailsPage />} />
@@ -71,7 +77,8 @@ export function App() {
               <Route path="/academy" element={<AcademyPage />} />
               <Route path="/cancellation" element={<CancellationPage />} />
               <Route path="*" element={<HomePage />} />
-            </Routes>
+              </Routes>
+            </motion.div>
           </main>
           <Footer />
         </div>
